@@ -19,9 +19,15 @@ The recommended install puts a `bb` command on your `PATH` — no prefixes, no
 activation:
 
 ```bash
+# Homebrew (macOS/Linux)
+brew install ml-lubich/tap/bitbucket-client
+
+# or pip / uv
 pip install bitbucket-client          # or: uv tool install bitbucket-client
-# from a clone:
+
+# from a clone
 uv tool install .
+
 bb --help
 ```
 

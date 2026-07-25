@@ -15,21 +15,25 @@ bb repo clone myteam/myrepo
 
 ## Install
 
-The recommended install puts a `bb` command on your `PATH` — no prefixes, no
-activation:
+`bb` runs on **macOS, Linux, and Windows**. Pick the option for your platform —
+each puts a `bb` command on your `PATH`, no prefixes, no activation:
 
 ```bash
-# Homebrew (macOS/Linux)
+# macOS / Linux — Homebrew
 brew install ml-lubich/tap/bitbucket-client
 
-# or pip / uv
+# macOS / Linux / Windows — pip or uv
 pip install bitbucket-client          # or: uv tool install bitbucket-client
 
-# from a clone
+# from a clone (any OS)
 uv tool install .
 
 bb --help
 ```
+
+Homebrew is macOS/Linux only; on Windows, use `pip install bitbucket-client`
+(or `uv tool install bitbucket-client`) — both work the same in PowerShell,
+cmd, or WSL.
 
 > The PyPI package is `bitbucket-client` (`bitbucket-cli`, `bb`, and `bb-cli`
 > were already taken). The installed command is always `bb`.

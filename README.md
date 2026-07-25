@@ -165,7 +165,8 @@ Help is available at every level: `bb --help`, `bb <group> --help`,
 server over stdio, so Claude, Codex, and other agents can query Bitbucket
 directly — no shell glue. It reuses your existing `bb` auth and, because `bb`
 maps Cloud paths to Data Center automatically, the same tools work against
-on-prem hosts.
+on-prem hosts. `bb` is pure Python, so the MCP server runs anywhere `bb` is
+installed — **macOS, Linux, and Windows**.
 
 Tools exposed: `whoami`, `repo_list`, `repo_view`, `pr_list`, `pr_view`,
 `issue_list`, `pipeline_list`, and `api_get` (any read-only GET path). Every

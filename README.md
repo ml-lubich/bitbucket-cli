@@ -1,5 +1,11 @@
 # bb — Bitbucket CLI
 
+[![PyPI](https://img.shields.io/pypi/v/bitbucket-client)](https://pypi.org/project/bitbucket-client/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+CI runs the [quality workflow on Linux, macOS, and Windows](.github/workflows/ci.yml).
+
 `bb` is a fast, `gh`-style command line for **Bitbucket Cloud** and **Bitbucket
 Data Center/Server**. It gives you pull requests, repos, issues, pipelines, and
 more from your terminal — with human-readable tables by default and a `--json`
@@ -9,6 +15,19 @@ flag on every list/view command for scripts and agents.
 bb pr list
 bb pr create --title "Fix login bug"
 bb repo clone myteam/myrepo
+```
+
+```mermaid
+flowchart LR
+  User[CLI user or script] --> CLI[bb command]
+  CLI --> Context[Repository context and settings]
+  Context --> Auth[Credential resolution]
+  Auth --> Client[Shared HTTP client]
+  Client --> Target{Bitbucket deployment}
+  Target --> Cloud[Bitbucket Cloud API]
+  Target --> DC[Data Center or Server API]
+  Cloud --> Output[Tables or JSON]
+  DC --> Output
 ```
 
 ---

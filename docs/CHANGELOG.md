@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Improved
+
+- `bb config set` now lists supported keys when arguments are missing or
+  invalid, and `bb config list` shows the available keys without values.
+
 ## [0.3.0] - 2026-07-14
 
 ### Added

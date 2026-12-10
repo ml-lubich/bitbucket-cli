@@ -40,6 +40,18 @@ _ENV_MAP = {
 }
 
 
+def valid_keys() -> tuple[str, ...]:
+    """Return supported configuration keys in stable display order."""
+    return tuple(sorted(_VALID_KEYS))
+
+
+def _unknown_key_error(key: str) -> ConfigError:
+    return ConfigError(
+        f"unknown key {key!r}; valid keys: {', '.join(valid_keys())}. "
+        "Run `bb config list` to see supported keys."
+    )
+
+
 @dataclass(frozen=True)
 class Settings:
     base_url: str = CLOUD_WEB_URL
@@ -89,7 +101,7 @@ def load_settings() -> Settings:
 
 def get_value(key: str) -> str:
     if key not in _VALID_KEYS:
-        raise ConfigError(f"unknown key {key!r}; valid: {sorted(_VALID_KEYS)}")
+        raise _unknown_key_error(key)
     data = _load_toml(_user_cfg_path())
     defaults = {"base_url": CLOUD_WEB_URL, "git_protocol": "https"}
     return data.get(key, defaults.get(key, ""))
@@ -97,7 +109,7 @@ def get_value(key: str) -> str:
 
 def set_user_value(key: str, value: str) -> None:
     if key not in _VALID_KEYS:
-        raise ConfigError(f"unknown key {key!r}; valid: {sorted(_VALID_KEYS)}")
+        raise _unknown_key_error(key)
     path = _user_cfg_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     doc = tomlkit.parse(path.read_text(encoding="utf-8")) if path.exists() else tomlkit.document()

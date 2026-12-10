@@ -59,3 +59,23 @@ def test_config_set_unknown_key_exits_1(tmp_path: Path, monkeypatch: pytest.Monk
     _patch_cfg(monkeypatch, tmp_path)
     result = runner.invoke(app, ["config", "set", "unknown_key", "val"])
     assert result.exit_code != 0
+    assert "base_url" in result.output
+    assert "bb config list" in result.output
+
+
+def test_config_set_without_arguments_lists_supported_keys() -> None:
+    result = runner.invoke(app, ["config", "set"])
+    assert result.exit_code == 2
+    assert "Usage: bb config set <KEY> <VALUE>" in result.output
+    assert "base_url" in result.output
+    assert "git_protocol" in result.output
+    assert "bb config list" in result.output
+
+
+def test_config_list_prints_supported_keys_only() -> None:
+    result = runner.invoke(app, ["config", "list"])
+    assert result.exit_code == 0
+    assert "base_url" in result.output
+    assert "default_workspace" in result.output
+    assert "oauth_client_secret" in result.output
+    assert " = " not in result.output

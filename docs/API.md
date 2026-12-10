@@ -37,6 +37,10 @@ bb help repo list
 
 ## Config keys
 
+Run `bb config list` to print the supported key names without exposing values.
+`bb config set` with missing arguments prints the same list and usage. Unknown
+keys also include the valid names and point back to `bb config list`.
+
 Valid keys for `bb config get/set` and both TOML config files:
 
 | Key | Default | Description |
@@ -588,11 +592,16 @@ request, a non-numeric `TARGET` is treated as a file path.
 
 Print the resolved value for a config key from the user config file.
 
+### `bb config list`
+
+Print all supported key names without printing their values.
+
 ### `bb config set <KEY> <VALUE>`
 
 Write a key-value pair to the user config file (`config.toml` via platformdirs).
 
-Valid keys: `git_protocol`, `editor`, `default_repo`, `default_workspace`.
+Valid keys: `base_url`, `git_protocol`, `editor`, `default_repo`,
+`default_workspace`, `oauth_client_id`, and `oauth_client_secret`.
 
 ---
 
